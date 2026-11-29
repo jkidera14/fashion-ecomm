@@ -42,13 +42,14 @@ export async function createOrder(data: CreateOrderInput) {
         where: {
             id: {
                 in: productIds
-            }
-        }
+            },
+        },
     });
 
     if (products.length !== productIds.length) {
         throw new Error("One or More Products No Longer Exists.");
     }
+
     let subtotal = 0
 
     const orderItems = data.cartItems.map((item) => {
