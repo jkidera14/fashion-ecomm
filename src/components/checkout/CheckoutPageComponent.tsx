@@ -14,6 +14,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { getProfile } from "@/server-actions/user/getProfile";
 import { useForm } from "react-hook-form";
 import { useCartStore } from "@/store/cart-store";
+import { placeOrder } from "@/server-actions/order/placeOrder";
+import { PaymentMethod } from "@/generated/prisma/enums";
+import toast from "react-hot-toast";
 
 
 interface CheckoutPageComponentProps {
@@ -85,10 +88,44 @@ export default function CheckoutPageComponent({ user }:
     const [paymentMethod, setPaymentMethod] = useState<"cod" | "stripe">("cod");
 
     const onSubmit = async (data: CheckoutFormValues) => {
-        console.log({
-            ...data,
-            paymentMethod,
-        });
+
+        // Pay With Cash On Delivery
+        if (paymentMethod === "cod") {
+            const result = await placeOrder({
+                paymentMethod: PaymentMethod.CASH_ON_DELIVERY,
+
+                shippingAddress: {
+                    firstName: data.firstName,
+                    lastName: data.lastName,
+                    phone: data.phone,
+                    street: data.address,
+                    city: data.city,
+                    state: data.state,
+                    country: data.country,
+                },
+                cartItems: cartItems.map((item) => ({
+                    productId: item.productId,
+                    quantity: item.quantity,
+                    size: item.size,
+                    color: item.color
+                }))
+            });
+
+            if (!result.success) {
+                return toast.error(result.message as string)
+            }
+
+            toast.success("Order Placed Successfully.");
+
+            clearCart();
+
+            router.push(`/account/orders/${result.orderNumber}`);
+
+            return;
+        }
+
+        // Continue With Stripe
+
     };
 
     const shipping = 0;
@@ -300,11 +337,18 @@ export default function CheckoutPageComponent({ user }:
                             </div>
                         </div>
 
-                        <Button fullWidth className="mt-8" onClick={() => router.push("/checkout")}>
-                            {paymentMethod === "cod" ? "Place Order" : "Continue to Stripe"}
+                        <Button
+                            fullWidth
+                            disabled={isSubmitting}
+                            className="mt-8"
+                            onClick={() => router.push("/checkout")}>
+                            {isSubmitting ? "Processing..." : paymentMethod ===
+                                "stripe" ? "Continue to Stripe" : "Place Order"}
                         </Button>
 
-                        <Link href="/shop" className="mt-5 block text-center text-sm font-medium text-primary hover:underline">
+                        <Link
+                            href="/shop"
+                            className="mt-5 block text-center text-sm font-medium text-primary hover:underline">
                             Continue Shopping
                         </Link>
                     </div>

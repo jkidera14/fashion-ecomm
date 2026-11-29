@@ -1,5 +1,11 @@
+"use server"
+
 import { prisma } from "@/database/db";
-import { OrderStatus, PaymentMethod, PaymentStatus } from "@/generated/prisma/enums";
+import {
+    OrderStatus,
+    PaymentMethod,
+    PaymentStatus
+} from "@/generated/prisma/enums";
 
 interface CreateOrderInput {
     userId: string;

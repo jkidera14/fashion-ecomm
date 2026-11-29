@@ -1,6 +1,8 @@
-import { PaymentMethod } from "@/generated/prisma/enums";
+"use server"
+
+import { PaymentMethod, PaymentStatus } from "@/generated/prisma/enums";
 import { getCurrentUser } from "../auth/getCurrentUser";
-import { success } from "zod";
+import { createOrder } from "./createOrder";
 
 interface PlaceOrderInput {
 
@@ -40,8 +42,26 @@ export async function placeOrder(data: PlaceOrderInput) {
             return {
                 success: false,
                 message: "Your Cart is Empty.",
-            }
+            };
         }
+
+        // Create the Order
+        const order = await createOrder({
+            userId: currentUser.id,
+            paymentMethod: data.paymentMethod,
+            paymentStatus: PaymentStatus.PENDING,
+
+            shippingAddress: data.shippingAddress,
+
+            cartItems: data.cartItems
+        });
+
+        return {
+            success: true,
+            orderNumber: order.orderNumber,
+            message: "Order Placed Successfully.",
+        };
+
 
     } catch (error) {
         console.error(error);
