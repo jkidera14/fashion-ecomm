@@ -1,5 +1,6 @@
 import { prisma } from "@/database/db";
 import { getCurrentUser } from "../auth/getCurrentUser";
+import { stripe } from "@/lib/stripe";
 
 
 
@@ -77,11 +78,56 @@ export async function createStripeCheckoutSession
                 quantity: item.quantity,
                 price_data: {
                     currency: "usd",
-                    unit_amount: Math.round(price * 100)
+                    unit_amount: Math.round(price * 100),
+                    product_data: {
+                        name: product.name
+                    }
                 }
             }
 
-        })
+        });
+
+        const tax = subtotal * 0.05
+
+        const stripeLineItems = [
+            ...lineItems,
+            {
+                quantity: 1,
+                price_data: {
+                    currency: "usd",
+                    unit_amount: Math.round(tax * 100),
+                    product_data: {
+                        name: "Tax",
+                    },
+                },
+            }
+        ]
+
+        // Create the Stripe Checkout Session
+
+        const session = await stripe.checkout.sessions.create({
+            mode: "payment",
+
+            line_items: stripeLineItems,
+
+            success_url: `${process.env.NEXT_PUBLIC_APP_URL}/checkout/success?
+            session_id={CHECKOUT_SESSION_ID}`,
+
+            cancel_url: `${process.env.NEXT_PUBLIC_APP_URL}/checkout`,
+
+            metadata: {
+                appName: "fashion",
+                userId: currentUser.id,
+                shippingAddress: JSON.stringify(data.shippingAddress),
+                cartItems: JSON.stringify(data.cartItems),
+            }
+        });
+
+        return {
+            session: true,
+            url: session.url,
+        };
+
     } catch (error) {
         console.error(error);
 
