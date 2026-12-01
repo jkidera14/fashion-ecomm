@@ -1,3 +1,5 @@
+"use server"
+
 import { prisma } from "@/database/db";
 import { getCurrentUser } from "../auth/getCurrentUser";
 import { stripe } from "@/lib/stripe";
@@ -39,7 +41,7 @@ export async function createStripeCheckoutSession
         if (data.cartItems.length === 0) {
             return {
                 success: false,
-                message: "Your Cart is Empty!",
+                message: "Your Cart is Empty.",
             };
         }
 
@@ -116,7 +118,7 @@ export async function createStripeCheckoutSession
             cancel_url: `${process.env.NEXT_PUBLIC_APP_URL}/checkout`,
 
             metadata: {
-                appName: "fashion",
+                appName: "Fashion",
                 userId: currentUser.id,
                 shippingAddress: JSON.stringify(data.shippingAddress),
                 cartItems: JSON.stringify(data.cartItems),
@@ -124,7 +126,7 @@ export async function createStripeCheckoutSession
         });
 
         return {
-            session: true,
+            success: true,
             url: session.url,
         };
 

@@ -125,7 +125,7 @@ export default function CheckoutPageComponent({ user }:
             return;
         }
 
-        // Continue With Stripe
+        // Continue to Stripe
         const result = await createStripeCheckoutSession({
             shippingAddress: {
                 firstName: data.firstName,
@@ -136,6 +136,7 @@ export default function CheckoutPageComponent({ user }:
                 state: data.state,
                 country: data.country,
             },
+
             cartItems: cartItems.map((item) => ({
                 productId: item.productId,
                 quantity: item.quantity,
