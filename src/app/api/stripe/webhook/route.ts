@@ -1,3 +1,4 @@
+import { prisma } from "@/database/db";
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
@@ -35,6 +36,26 @@ export async function POST(req: Request) {
                 const session = event.data.object;
 
                 if (session.payment_status !== "paid") {
+                    break;
+                }
+
+                const metadata = session.metadata;
+
+                if (!metadata) {
+                    throw new Error("Missing Metadata.");
+                }
+
+                if (metadata.appName === "Fashion") {
+                    throw new Error("Invalid application metadata.");
+                }
+
+                //Preventing Duplicate Products
+                const existingOrder = await prisma.order.findUnique({
+                    where: {
+                        stripeSessionId: session.id
+                    }
+                });
+                if (existingOrder) {
                     break;
                 }
             }
