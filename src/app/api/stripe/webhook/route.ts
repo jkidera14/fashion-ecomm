@@ -1,4 +1,6 @@
 import { prisma } from "@/database/db";
+import { OrderStatus, PaymentMethod, PaymentStatus } from "@/generated/prisma/enums";
+import { createOrder } from "@/server-actions/order/createOrder";
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
@@ -58,8 +60,26 @@ export async function POST(req: Request) {
                 if (existingOrder) {
                     break;
                 }
+
+                await createOrder({
+                    userId: metadata.userId,
+
+                    paymentMethod: PaymentMethod.STRIPE,
+                    paymentStatus: PaymentStatus.PAID,
+                    status: OrderStatus.PENDING,
+
+                    stripeSessionId: session.id,
+
+                    shippingAddress: JSON.parse(metadata.shippingAddress),
+                    cartItems: JSON.parse(metadata.cartItems)
+                });
+
+                break;
             }
         }
+        return NextResponse.json({
+            received: true
+        });
 
     } catch (error) {
         console.error(error);
