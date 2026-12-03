@@ -1,5 +1,6 @@
 import { prisma } from "@/database/db";
 import { OrderStatus, PaymentMethod, PaymentStatus } from "@/generated/prisma/enums";
+import { stripe } from "@/lib/stripe";
 import { createOrder } from "@/server-actions/order/createOrder";
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
@@ -19,7 +20,7 @@ export async function POST(req: Request) {
     let event: Stripe.Event;
 
     try {
-        event = Stripe.webhooks.constructEvent(
+        event = stripe.webhooks.constructEvent(
             body,
             signature,
             process.env.STRIPE_WEBHOOK_SECRET!

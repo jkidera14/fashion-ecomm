@@ -1,3 +1,5 @@
+"use server"
+
 import { prisma } from "@/database/db";
 
 export async function getOrderByStripeSessionId(stripeSessionId: string) {
@@ -8,7 +10,7 @@ export async function getOrderByStripeSessionId(stripeSessionId: string) {
         select: {
             id: true,
             orderNumber: true
-        }
+        },
     });
     return order;
 }
