@@ -48,7 +48,7 @@ export async function POST(req: Request) {
                     throw new Error("Missing Metadata.");
                 }
 
-                if (metadata.appName === "Fashion") {
+                if (metadata.appName !== "Fashion") {
                     throw new Error("Invalid application metadata.");
                 }
 
