@@ -126,7 +126,9 @@ export default function CheckoutPageComponent({ user }:
         }
 
         // Continue to Stripe
+
         const result = await createStripeCheckoutSession({
+
             shippingAddress: {
                 firstName: data.firstName,
                 lastName: data.lastName,
@@ -358,7 +360,6 @@ export default function CheckoutPageComponent({ user }:
                                 <span> Tax</span>
                                 <span>${tax.toFixed(2)}</span>
                             </div>
-
                             <div className="flex justify-between border-t border-border pt-4 text-xl font-bold">
                                 <span> Total</span>
                                 <span>${total.toFixed(2)}</span>

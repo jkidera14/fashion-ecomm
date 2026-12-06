@@ -45,7 +45,8 @@ export async function createStripeCheckoutSession
             };
         }
 
-        const productIds = [...new Set(data.cartItems.map((item => item.productId)))];
+        const productIds = [...new Set(data.cartItems.map((item =>
+            item.productId)))];
 
         const products = await prisma.product.findMany({
             where: {

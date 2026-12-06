@@ -12,9 +12,8 @@ export async function POST(req: Request) {
     const signature = (await headers()).get("stripe-signature");
 
     if (!signature) {
-        return NextResponse.json({ error: "Missing Signature" }, {
-            status: 400
-        });
+        return NextResponse.json({ error: "Missing Signature" },
+            { status: 400 });
     }
 
     let event: Stripe.Event;
@@ -27,9 +26,8 @@ export async function POST(req: Request) {
         )
 
     } catch (error) {
-        return NextResponse.json({ error: "Invalid Signature" }, {
-            status: 400
-        });
+        return NextResponse.json({ error: "Invalid Signature" },
+            { status: 400 });
 
     }
 
