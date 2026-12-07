@@ -1,6 +1,6 @@
 import { prisma } from "@/database/db";
 import { getCurrentUser } from "../auth/getCurrentUser";
-import { PaymentMethod, PaymentStatus } from "@/generated/prisma/enums";
+
 
 export async function getOrders() {
     try {
@@ -55,10 +55,18 @@ export async function getOrders() {
             PaymentMethod: order.paymentMethod,
 
             createdAt: order.createdAt,
+
             subtotal: Number(order.subtotal),
             shipping: Number(order.shipping),
             tax: Number(order.tax),
             total: Number(order.total),
+
+            totalItems: order.items.reduce(
+                (total, item) => total + item.quantity,
+                0
+            ),
+
+            image: order.items[0]?.product.images[0]?.imageUrl ?? ""
 
         }))
     } catch (error) {

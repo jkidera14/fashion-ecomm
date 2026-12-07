@@ -1,29 +1,13 @@
 import FrontendLayout from "@/components/layouts/FrontendLayout";
 import BreadCrumb from "@/components/ui/BreadCrumb";
+import { getOrders } from "@/server-actions/order/getOrders";
 import Image from "next/image";
 import Link from "next/link";
 import { FiEye } from "react-icons/fi";
 
-const orders = [
-    {
-        id: "12345",
-        image: "/images/product1.png",
-        totalItems: 3,
-        totalPrice: 239.97,
-        date: "July 27, 2026",
-        status: "Delivered",
-    },
-    {
-        id: "12346",
-        image: "/images/product2.png",
-        totalItems: 1,
-        totalPrice: 69.99,
-        date: "July 21, 2026",
-        status: "Processing",
-    }
-];
 
-export default function OrdersPage() {
+export default async function OrdersPage() {
+    const orders = await getOrders();
     return (
         <FrontendLayout>
             <section className="mx-auto max-w-6xl py-12">
@@ -48,12 +32,12 @@ export default function OrdersPage() {
                 <div className="mt-10 space-y-5">
                     {orders.map((order) => (
                         <div key={order.id} className="flex flex-col gap-6 rounded-2xl border border-border p-5 transition hover:shadow-sm md:flex-row md:items-center">
-                            <Image src={order.image} alt={order.id} width={110} height={130} className="rounded-xl object-cover" />
+                            <Image src={order.image} alt={order.orderNumber} width={110} height={130} className="rounded-xl object-cover" />
 
                             <div className="flex-1">
                                 <div className="flex flex-wrap items-center gap-3">
                                     <h2 className="font-semibold text-lg">
-                                        Order {order.id}
+                                        Order {order.orderNumber}
                                     </h2>
 
                                     <span className={`rounded-full px-3 py-1 text-xs font-medium bg-green-100 text-shadow-green-700`}>
@@ -76,7 +60,7 @@ export default function OrdersPage() {
                                             Total Price
                                         </p>
                                         <p className="mt-1 font-semibold">
-                                            ${order.totalPrice.toFixed(2)}
+                                            ${order.total.toFixed(2)}
                                         </p>
                                     </div>
 
@@ -85,7 +69,11 @@ export default function OrdersPage() {
                                             Total Date
                                         </p>
                                         <p className="mt-1 font-semibold">
-                                            {order.date}
+                                            {
+                                                new Intl.DateTimeFormat("en-US", {
+                                                    dateStyle: "medium"
+                                                }).format(order.createdAt)
+                                            }
                                         </p>
                                     </div>
                                 </div>

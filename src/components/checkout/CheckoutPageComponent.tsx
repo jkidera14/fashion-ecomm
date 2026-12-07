@@ -375,6 +375,7 @@ export default function CheckoutPageComponent({ user }:
                                 "stripe" ? "Continue to Stripe" : "Place Order"}
                         </Button>
 
+
                         <Link
                             href="/shop"
                             className="mt-5 block text-center text-sm font-medium text-primary hover:underline">

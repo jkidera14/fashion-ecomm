@@ -35,8 +35,11 @@ export default function SuccessPage() {
                 clearInterval(interval);
 
                 toast.success("Order placed successfully.");
+
                 clearCart();
+
                 router.replace(`/account/orders/${order.orderNumber}`);
+
                 return;
             }
 
@@ -102,3 +105,5 @@ export default function SuccessPage() {
         </div>
     )
 }
+
+
