@@ -1,57 +1,29 @@
 import FrontendLayout from '@/components/layouts/FrontendLayout'
 import BreadCrumb from '@/components/ui/BreadCrumb';
 import Button from '@/components/ui/Button';
+import OrderStatusBadge from '@/components/ui/OrderStatusBadge';
+import { getOrder } from '@/server-actions/order/getOrder';
 import Image from 'next/image';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { FaMoneyBillWave } from 'react-icons/fa';
 import { FiArrowLeft, FiMapPin, FiPackage } from 'react-icons/fi';
 
-const order = {
-    id: "ORD-8FK2P9",
-    createdAt: "July 27, 2026",
-    status: "PENDING",
-    paymentMethod: "Cash On Delivery",
-    paymentStatus: "Pending",
+interface OrderProps {
+    params: Promise<{
+        orderId: string
+    }>
+}
 
+export default async function OrderPage({ params }: OrderProps) {
+    const { orderId } = await params;
 
-    subtotal: 199.67,
-    shipping: 0,
-    tax: 10,
-    total: 209.67,
+    const order = await getOrder(orderId);
 
-    address: {
-        firstName: "John",
-        lastName: "Doe",
-        phone: "+254 700 000 5678",
-        street: "Waiyaki Way",
-        city: "Nairobi",
-        state: "Nairobi",
-        country: "Kenya"
-    },
+    if (!order) {
+        notFound();
+    }
 
-    items: [
-        {
-            id: "1",
-            name: "Classic Denim Jacket",
-            image: "/images/product1.png",
-            price: 79.99,
-            quantity: 1,
-            size: "M",
-            color: "Black",
-        },
-        {
-            id: "2",
-            name: "Premium Hoodie",
-            image: "/images/product2.png",
-            price: 59.99,
-            quantity: 2,
-            size: "L",
-            color: "Brown",
-        },
-    ],
-};
-
-export default function OrderPage() {
     return (
         <FrontendLayout>
             <section className="mx-auto max-w-7xl py-12">
@@ -70,7 +42,7 @@ export default function OrderPage() {
                             href: "/account/orders"
                         },
                         {
-                            label: order.id
+                            label: order.orderNumber,
                         }
 
                     ]}
@@ -85,18 +57,17 @@ export default function OrderPage() {
                         </Link>
 
                         <h2 className="text-3xl font-bold">
-                            {order.id}
+                            {order.orderNumber}
                         </h2>
 
                         <p className="mt-2 text-muted-foreground">
-                            Placed on {order.createdAt}
+                            Placed on {order.createdAt.toLocaleDateString()}
 
                         </p>
                     </div>
 
-                    <span className="rounded-full bg-yellow-100 px-4 py-2 text-sm font-semibold text-yellow-700">
-                        Pending
-                    </span>
+                    <OrderStatusBadge status={order.status} />
+
                 </div>
 
                 <div className="mt-10 grid gap-10 lg:grid-cols-[2fr_1fr]">

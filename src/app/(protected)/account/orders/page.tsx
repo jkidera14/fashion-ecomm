@@ -1,5 +1,6 @@
 import FrontendLayout from "@/components/layouts/FrontendLayout";
 import BreadCrumb from "@/components/ui/BreadCrumb";
+import OrderStatusBadge from "@/components/ui/OrderStatusBadge";
 import { getOrders } from "@/server-actions/order/getOrders";
 import Image from "next/image";
 import Link from "next/link";
@@ -40,9 +41,7 @@ export default async function OrdersPage() {
                                         Order {order.orderNumber}
                                     </h2>
 
-                                    <span className={`rounded-full px-3 py-1 text-xs font-medium bg-green-100 text-shadow-green-700`}>
-                                        Delivered
-                                    </span>
+                                    <OrderStatusBadge status={order.status} />
                                 </div>
 
                                 <div className="mt-5 grid grid-cols-2 gap-5 text-sm md:grid-cols-3">
@@ -79,7 +78,7 @@ export default async function OrdersPage() {
                                 </div>
                             </div>
 
-                            <Link href={`/account/orders/${order.id}`}>
+                            <Link href={`/account/orders/${order.orderNumber}`}>
                                 <button className="rounded-lg p-4 transition bg-surface cursor-pointer">
                                     <FiEye />
                                 </button>
