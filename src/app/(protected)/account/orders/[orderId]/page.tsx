@@ -167,6 +167,7 @@ export default async function OrderPage({ params }: OrderProps) {
                             <div className="mt-5 space-y-2 text-muted-foreground">
                                 <p className="font-medium text-foreground">
                                     {order.address.firstName} {order.address.lastName}
+
                                 </p>
 
                                 <p>
@@ -177,7 +178,8 @@ export default async function OrderPage({ params }: OrderProps) {
                                     {order.address.street}
                                 </p>
                                 <p>
-                                    {order.address.city}, {order.address.state}
+                                    {order.address.city},
+                                    {order.address.state}
                                 </p>
 
                                 <p>

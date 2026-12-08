@@ -49,7 +49,7 @@ export async function getOrder(orderNumber: string) {
             tax: Number(order.tax),
             total: Number(order.total),
 
-            order: {
+            address: {
                 firstName: order.address.firstName,
                 lastName: order.address.lastName,
                 phone: order.address.phone,
