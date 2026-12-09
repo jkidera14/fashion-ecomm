@@ -1,35 +1,35 @@
 import Button from "@/components/ui/Button";
+import { getAdminOrder } from "@/server-actions/order/getAdminOrder";
 import Image from "next/image";
+import { notFound } from "next/navigation";
 
-const products = [
-    {
-        id: 1,
-        name: "Classic Denim Jacket",
-        size: "L",
-        quantity: 2,
-        price: 79.99,
-        image: "/images/product1.png",
-    },
-    {
-        id: 2,
-        name: "Premium Hoodie",
-        size: "M",
-        quantity: 1,
-        price: 59.99,
-        image: "/images/product2.png",
-    },
-];
+interface OrderDetailsPageProps {
+    params: Promise<{
+        orderId: string
+    }>
+}
+export default async function OrdersPage({ params }: OrderDetailsPageProps) {
+    const { orderId } = await params;
 
-export default function OrdersPage() {
+    const order = await getAdminOrder(Number(orderId));
+
+    if (!order) {
+        notFound();
+    }
+
     return (
         <section>
             {/* Header */}
             <div>
                 <h2 className="text-3xl font-semibold">
-                    Order #51515
+                    Order #{order.orderNumber}
                 </h2>
                 <p className="mt-2 text-muted-foreground">
-                    Placed on July 17, 2026
+                    Placed on {
+                        new Intl.DateTimeFormat("en-US", {
+                            dateStyle: "long"
+                        }).format(order.createdAt)
+                    }
                 </p>
             </div>
             <div className="mt-8 grid gap-8 lg:grid-cols-[2fr_1fr]">
@@ -47,7 +47,7 @@ export default function OrdersPage() {
                                     Name
                                 </p>
                                 <p className="mt-1 font-medium">
-                                    Jane Doe
+                                    {order.customer.name}
                                 </p>
                             </div>
                             <div>
@@ -55,7 +55,7 @@ export default function OrdersPage() {
                                     Email
                                 </p>
                                 <p className="mt-1 font-medium">
-                                    Jane@gmail.com
+                                    {order.customer.email}
                                 </p>
                             </div>
                             <div>
@@ -63,7 +63,7 @@ export default function OrdersPage() {
                                     Phone
                                 </p>
                                 <p className="mt-1 font-medium">
-                                    +1551515151
+                                    {order.customer.phone}
                                 </p>
                             </div>
                             <div>
@@ -71,9 +71,11 @@ export default function OrdersPage() {
                                     Address
                                 </p>
                                 <p className="mt-1 font-medium">
-                                    25 Main Street,
+                                    {order.address.street}
                                     <br />
-                                    New York, USA
+                                    {order.address.city}, {order.address.state}
+                                    <br />
+                                    {order.address.country}
                                 </p>
                             </div>
                         </div>
@@ -88,7 +90,7 @@ export default function OrdersPage() {
                         </div>
 
                         <div className="divide-y divide-border">
-                            {products.map((product) => (
+                            {order.items.map((product) => (
                                 <div key={product.id} className="flex items-center gap-5 p-6">
                                     <Image src={product.image} alt={product.name}
                                         width={80} height={90} className="rounded-lg object-cover" />
@@ -157,7 +159,7 @@ export default function OrdersPage() {
                                 </span>
 
                                 <span>
-                                    $555
+                                    ${order.subtotal}
                                 </span>
                             </div>
                             <div className="flex justify-between">
@@ -166,7 +168,7 @@ export default function OrdersPage() {
                                 </span>
 
                                 <span>
-                                    $555
+                                    ${order.shipping}
                                 </span>
                             </div>
                             <div className="flex justify-between">
@@ -175,7 +177,7 @@ export default function OrdersPage() {
                                 </span>
 
                                 <span>
-                                    $555
+                                    ${order.tax}
                                 </span>
                             </div>
 
@@ -184,7 +186,7 @@ export default function OrdersPage() {
                                     Total
                                 </span>
                                 <span>
-                                    $5000
+                                    ${order.total}
                                 </span>
                             </div>
                         </div>
@@ -201,7 +203,7 @@ export default function OrdersPage() {
                                 Method
                             </span>
                             <span>
-                                Stripe
+                                {order.paymentMethod}
                             </span>
                         </div>
                         <div className="mt-5 flex items-center justify-between">
@@ -209,7 +211,7 @@ export default function OrdersPage() {
                                 Status
                             </span>
                             <span>
-                                Paid
+                                {order.PaymentStatus}
                             </span>
                         </div>
                     </div>

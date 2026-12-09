@@ -88,7 +88,7 @@ export default async function OrdersPage() {
                                         {order.createdAt.toLocaleDateString()}
                                     </td>
                                     <td className="px-6 py-5">
-                                        <Link href={`/admin/orders/orderId`}>
+                                        <Link href={`/admin/orders/${order.id}`}>
                                             <button className="rounded-lg p-4 transition hover:bg-surface">
                                                 <FiEye />
                                             </button>

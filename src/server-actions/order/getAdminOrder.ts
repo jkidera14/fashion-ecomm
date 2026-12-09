@@ -53,6 +53,38 @@ export async function getAdminOrder(orderId: number) {
             shipping: Number(order.shipping),
             tax: Number(order.tax),
             total: Number(order.total),
+
+
+            customer: {
+                name: order.user.name,
+                email: order.user.email,
+                phone: order.user.phone
+
+            },
+
+            address: {
+                firstName: order.address.firstName,
+                lastName: order.address.lastName,
+                street: order.address.street,
+                city: order.address.city,
+                state: order.address.state,
+                country: order.address.country,
+                phone: order.address.phone,
+            },
+
+            items: order.items.map((item) => ({
+                id: item.id,
+
+                productId: item.productId,
+                name: item.product.name,
+                image: item.product.images[0].imageUrl ?? "",
+
+                quantity: item.quantity,
+                size: item.size,
+                color: item.color,
+
+                price: Number(item.price),
+            })),
         }
 
     } catch (error) {
