@@ -1,3 +1,4 @@
+import OrderStatusCard from "@/components/order/OrderStatusCard";
 import Button from "@/components/ui/Button";
 import { getAdminOrder } from "@/server-actions/order/getAdminOrder";
 import Image from "next/image";
@@ -120,10 +121,10 @@ export default async function OrdersPage({ params }: OrderDetailsPageProps) {
                 {/* Right Side */}
                 <div className="space-y-8">
                     {/* Status */}
-
+                    <OrderStatusCard />
                     <div className="rounded-2xl border border-border bg-background p-6">
                         <h2 className="text-lg font-semibold">
-                            Order Status
+                            Order Summary
                         </h2>
 
                         <div className="mt-6">
