@@ -5,7 +5,7 @@ import { OrderStatus } from "@/generated/prisma/enums";
 
 interface UpdateOrderStatusProps {
     orderId: number,
-    status: OrderStatus
+    status: OrderStatus;
 }
 
 export async function updateOrderStatus({ orderId, status }: UpdateOrderStatusProps) {

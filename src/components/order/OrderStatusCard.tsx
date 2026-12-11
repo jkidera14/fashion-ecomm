@@ -1,5 +1,19 @@
+import { OrderStatus } from "@/generated/prisma/enums";
 import Button from "../ui/Button";
 
+interface OrderStatusCardProps {
+    orderId: number,
+    status: OrderStatus;
+
+}
+
+const orderStatus: OrderStatus[] = [
+    OrderStatus.PENDING,
+    OrderStatus.CANCELLED,
+    OrderStatus.DELIVERED,
+    OrderStatus.PROCESSING,
+    OrderStatus.SHIPPED,
+]
 
 export default function OrderStatusCard() {
     return (
@@ -15,11 +29,13 @@ export default function OrderStatusCard() {
 
                 <select className="h-12 w-full rounded-lg border border-border bg-background px-4 
                                     outline-none focus:border-primary">
-                    <option>Pending</option>
-                    <option>Processing</option>
-                    <option>Shipped</option>
-                    <option>Delivered</option>
-                    <option>Cancelled</option>
+                    {orderStatus.map((status) => (
+                        <option key={status} value={status}>
+                            {status}
+                        </option>
+                    ))}
+
+
                 </select>
             </div>
 
