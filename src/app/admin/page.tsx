@@ -1,24 +1,27 @@
-import { title } from "process"
+import { getDashboardStats } from "@/server-actions/admin/getDashboardStats";
 import { FiPackage, FiShoppingBag, FiUsers } from "react-icons/fi";
 
-const stats = [
-    {
-        title: "Total Users",
-        value: "1,245",
-        icon: FiUsers,
-    },
-    {
-        title: "Total Products",
-        value: "156",
-        icon: FiPackage,
-    },
-    {
-        title: "Total Orders",
-        value: "428",
-        icon: FiShoppingBag,
-    },
-];
-export default function DashboardPage() {
+
+export default async function DashboardPage() {
+    const { totalUsers, totalProducts, totalOrders } = await getDashboardStats();
+
+    const stats = [
+        {
+            title: "Total Users",
+            value: totalUsers,
+            icon: FiUsers,
+        },
+        {
+            title: "Total Products",
+            value: totalProducts,
+            icon: FiPackage,
+        },
+        {
+            title: "Total Orders",
+            value: totalOrders,
+            icon: FiShoppingBag,
+        },
+    ];
     return (
         <section>
             <div>
