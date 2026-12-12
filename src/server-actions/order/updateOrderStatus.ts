@@ -1,6 +1,7 @@
+"use server"
+
 import { prisma } from "@/database/db";
 import { OrderStatus } from "@/generated/prisma/enums";
-
 
 
 interface UpdateOrderStatusProps {
