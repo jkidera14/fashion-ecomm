@@ -3,9 +3,8 @@ import Button from "@/components/ui/Button";
 import { getProducts } from "@/server-actions/product/getProducts";
 import Image from "next/image";
 import Link from "next/link";
-import { FaTrashAlt } from "react-icons/fa";
 import { FiPlus } from "react-icons/fi";
-import { tr } from "zod/locales";
+
 
 export const dynamic = "force-dynamic";
 

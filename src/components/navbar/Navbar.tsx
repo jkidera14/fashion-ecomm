@@ -6,7 +6,7 @@ import { CiShoppingCart } from "react-icons/ci";
 import { useState } from "react";
 import { FaRegUser } from "react-icons/fa";
 import { FiMenu, FiX } from "react-icons/fi";
-import { IoBagOutline, IoSearch } from "react-icons/io5";
+import { IoSearch } from "react-icons/io5";
 import { useSearchStore } from "@/store/search-store";
 import CartCount from "./CartCount";
 

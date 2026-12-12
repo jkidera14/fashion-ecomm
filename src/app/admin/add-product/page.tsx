@@ -3,6 +3,7 @@
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
 import { Category, ProductType, Size } from "@/generated/prisma/enums";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -188,7 +189,11 @@ export default function AddProductPage() {
                         <div key={index}>
                             {images[index] ? (
                                 <div className="relative aspect-square overflow-hidden rounded-xl border border-border">
-                                    <img src={URL.createObjectURL(images[index])} alt="selectedimage" className="w-full h-full object-cover" />
+                                    <Image
+                                        fill
+                                        src={URL.createObjectURL(images[index])}
+                                        alt="selectedimage"
+                                        className="w-full h-full object-cover" />
                                     <button
                                         type="button"
                                         onClick={() => removeImage(index)} className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center

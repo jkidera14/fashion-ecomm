@@ -29,7 +29,7 @@ export default async function DashboardPage() {
                     Dashboard
                 </h2>
                 <p className="mt-2 text-muted-foreground">
-                    Welcome back! Here's an overview of your store.
+                    Welcome back! Here&apos;s an overview of your store.
                 </p>
             </div>
 

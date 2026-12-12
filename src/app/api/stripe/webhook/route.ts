@@ -26,7 +26,9 @@ export async function POST(req: Request) {
         )
 
     } catch (error) {
-        return NextResponse.json({ error: "Invalid Signature" },
+        console.error(error);
+        return NextResponse.json(
+            { error: "Invalid Signature" },
             { status: 400 });
 
     }

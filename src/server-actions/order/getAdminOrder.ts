@@ -1,6 +1,6 @@
 import { prisma } from "@/database/db";
 import { requireAdmin } from "../auth/require-admin";
-import { PaymentStatus } from "@/generated/prisma/enums";
+
 
 export async function getAdminOrder(orderId: number) {
     try {
@@ -47,7 +47,7 @@ export async function getAdminOrder(orderId: number) {
             status: order.status,
 
             paymentMethod: order.paymentMethod,
-            PaymentStatus: order.paymentStatus,
+            paymentStatus: order.paymentStatus,
 
             subtotal: Number(order.subtotal),
             shipping: Number(order.shipping),

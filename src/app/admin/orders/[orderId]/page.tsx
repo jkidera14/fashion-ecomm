@@ -1,5 +1,4 @@
 import OrderStatusCard from "@/components/order/OrderStatusCard";
-import Button from "@/components/ui/Button";
 import { getAdminOrder } from "@/server-actions/order/getAdminOrder";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -189,7 +188,7 @@ export default async function OrdersPage({ params }: OrderDetailsPageProps) {
                                 Status
                             </span>
                             <span>
-                                {order.PaymentStatus}
+                                {order.paymentStatus}
                             </span>
                         </div>
                     </div>

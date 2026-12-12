@@ -8,7 +8,8 @@ export const signInWithGoogle = async () => {
         });
 
     } catch (error) {
+        console.error(error);
         toast.error("Google sign-in failed!");
 
     }
-}
+};
