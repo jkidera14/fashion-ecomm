@@ -10,6 +10,7 @@ export default async function CheckoutPage() {
     if (!user) {
         redirect("/signin");
     }
+
     return (
         <CheckoutPageComponent user={user} />
     )
