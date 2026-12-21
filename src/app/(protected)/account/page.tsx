@@ -17,6 +17,7 @@ export default async function AccountPage() {
         redirect("/signin");
     }
 
+
     const address = userProfile.addresses[0]
     return (
         <FrontendLayout>
